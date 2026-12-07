@@ -171,3 +171,39 @@ for training and evaluation: with M = 50 the vocabularies are BP 438, MF 95, CC 
 
 To plug in a real model, add an `nn.Module` with the same `forward(x, mask) -> (B, P)`
 interface to `models.MODELS` and select it with `--model`.
+
+## Meeting 4: evaluation with CAFA-evaluator
+
+[CAFA-evaluator](https://github.com/BioComputingUP/CAFA-evaluator) (`pip install cafaeval`)
+computes precision-recall curves, F-max and S-min. Evaluation runs on the test split,
+separately for BP, MF and CC.
+
+```bash
+python src/pfp/predict.py   --fasta data/processed/splits/test.fasta --out output/predictions_test.csv
+python src/pfp/baselines.py naive  --fasta data/processed/splits/test.fasta --out output/naive_test.csv
+python src/pfp/baselines.py oracle --split test --out output/oracle_test.csv
+python src/pfp/evaluate.py --pred dummy=output/predictions_test.csv \
+                           --pred naive=output/naive_test.csv --pred oracle=output/oracle_test.csv
+```
+
+Inputs, regenerated in `output/evaluation/`:
+- **Ontology:** `go-basic.obo`, the same GO release as the labels (`data/raw/ontology/`).
+- **Ground truth:** direct test annotations from Meeting 2 (ID-normalised), **not** filtered by M;
+  cafaeval propagates them up `is_a` / `part_of`. Roots are excluded (`-no_orphans`).
+- **Predictions:** Meeting 3 CSV files converted to cafaeval's TSV format.
+- **Information accretion** `IA(t) = -log2 P(t | parents of t)`, estimated from the propagated
+  annotations of all proteins (`config.IA_SPLITS`); it weights S-min and weighted F-max.
+
+Results in `reports/meeting_04/`: `summary.tsv` (F-max, weighted F-max, S-min and their
+thresholds per method and ontology), `metrics_per_threshold.tsv`, `pr_curves.png`, and
+cafaeval's own tables per ontology (`BP/`, `MF/`, `CC/evaluation_*.tsv`).
+
+Reference predictions check the evaluation itself (`src/pfp/baselines.py`):
+`naive` scores each term by its frequency in training (the CAFA Naive baseline), and
+`oracle` returns the true labels (must give F-max = 1, S-min = 0).
+
+| Method | BP F-max | MF F-max | CC F-max | BP S-min | MF S-min | CC S-min |
+|---|---|---|---|---|---|---|
+| dummy (random) | 0.208 | 0.153 | 0.433 | 30.54 | 12.80 | 13.00 |
+| naive | 0.312 | 0.240 | 0.625 | 23.34 | 11.57 | 10.84 |
+| oracle | 1.000 | 1.000 | 1.000 | 0.00 | 0.00 | 0.00 |
