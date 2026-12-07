@@ -41,7 +41,8 @@ def save_metadata(path, meta):
     meta.update({"downloaded_at_utc": datetime.now(timezone.utc).isoformat(), "sha256": sha256(path), "bytes": path.stat().st_size, "python": platform.python_version()})
     sidecar = Path(str(path) + ".metadata.json")
     temporary = Path(str(sidecar) + ".part")
-    temporary.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    # newline="\n": the same bytes (and manifest SHA256) on Windows and Linux.
+    temporary.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     os.replace(temporary, sidecar)
 
 def cached(path):

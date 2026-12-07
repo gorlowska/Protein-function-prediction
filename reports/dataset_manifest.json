@@ -22,7 +22,7 @@
   "data/raw/gaf/YEAST-uniprot.gaf.gz": "ff71c56535f12eaced63bfb36ff9dc215c30c191d155f438c90af1efa1e4eede",
   "data/raw/gaf/YEAST-uniprot.gaf.gz.metadata.json": "f67c7215bb3962114952cf29b52e6f022334f8e15f45171c107e0e15d360e07d",
   "data/raw/ontology/go-basic.obo.gz": "6723f1cb15b6967331016295cdbfad42e09b0544bcfaf9c3637a04b3acef7404",
-  "data/raw/ontology/go-basic.obo.gz.metadata.json": "519a7ff1e1c9c575ba5a4525942c1b4407b0eac576a4839e0eedb3a59a170564",
+  "data/raw/ontology/go-basic.obo.gz.metadata.json": "bf0086eabf463f438a3a61bde3a6cfc7549df83f3c7e70adfe50efc43fa8e78c",
   "data/raw/uniprot/CANAL-go-evidence.jsonl.gz": "a5f6187924778475150104e470c1d6dcdba3234ff8040ccdee7a087ef19c83e4",
   "data/raw/uniprot/CANAL-go-evidence.jsonl.gz.metadata.json": "36d52283816aee4ecd481583a0e38371c61b84b3e91b6e3d25c24cdaf49551c7",
   "data/raw/uniprot/CANAL-reviewed.tsv": "9376a3241fb4671e5edaba02ad31707899185008d746673dfad91687743c3017",

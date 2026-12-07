@@ -211,7 +211,7 @@ def propagate_labels(root, min_train_proteins=1):
         'vocabulary_size_by_min_train_proteins': thresholds,
         'unseen_in_train': {s: len({r[1] for r in rows if r[3] == s} - set(vocabulary)) for s in ('eval', 'test')},
     }
-    (root / 'reports/propagation_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    (root / 'reports/propagation_summary.json').write_text(json.dumps(summary, indent=2) + '\n', newline='\n')
     return summary
 
 
