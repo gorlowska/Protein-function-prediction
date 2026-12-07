@@ -6,7 +6,7 @@ No predictive model has been trained yet.
 
 ## Start here
 
-The main report is **`meeting_02_data_preparation.ipynb`**, written in English with
+The main report is **`notebooks/meeting_02_data_preparation.ipynb`**, written in English with
 saved outputs, explanations, code, diagrams, and seven figures. Open it in Jupyter,
 VS Code, or GitHub to read the existing results; no dataset execution is needed.
 
@@ -64,7 +64,8 @@ identical to the committed snapshot; it updates saved outputs and run reports.
 
 | Path | Purpose |
 |---|---|
-| `meeting_02_data_preparation.ipynb` | Canonical English meeting report |
+| `notebooks/meeting_02_data_preparation.ipynb` | Canonical English meeting report (Meeting 2) |
+| `notebooks/meeting_03_end_to_end_skeleton.ipynb` | End-to-end prediction skeleton (Meeting 3) |
 | `src/data_loading.py` | Download, cache, and load GAF / UniProt records |
 | `src/meeting2_preparation.py` | Evidence filtering, FASTA, grouping, splitting, validation |
 | `scripts/` | Environment/tool setup and verification |
@@ -149,14 +150,24 @@ A working pipeline, not a meaningful model:
 FASTA -> one-hot encoding + mask -> one dummy PyTorch model per ontology -> CSV.
 
 ```bash
-mkdir -p data/vocab output
-python src/pfp/vocab.py
 python src/pfp/predict.py --fasta data/processed/splits/test.fasta --out output/predictions_test.csv
+# options: --min-annotations M (default 50), --model dummy, --batch-size 32, --max-len 1024, --seed 42
+pytest tests        # unit + end-to-end checks
 ```
+
+GO terms annotated to fewer than M training proteins (M = 50 by default) are discarded
+for training and evaluation: with M = 50 the vocabularies are BP 438, MF 95, CC 137
+(M = 1 keeps all 4159 / 2150 / 956 training terms). Test labels are never filtered;
+`labels.load_targets()` refuses the test split, use `labels.load_labels("test")`.
 
 | File | Role |
 |---|---|
-| `src/pfp/vocab.py` | Splits the propagated training GO vocabulary into BP (4159), MF (2150), CC (956) |
-| `src/pfp/data.py` | Reads FASTA with `skbio.io.read()`, encodes `(B, 22, 1024)` + mask `(B, 1024)` |
-| `src/pfp/models.py` | `DummyGOModel`: `forward(x, mask)` returns random scores `(B, P)` |
-| `src/pfp/predict.py` | Runs the pipeline and writes `ProteinID,GOterm,Score` |
+| `src/pfp/config.py` | Defaults: data paths, M, D, batch size, model name, seed |
+| `src/pfp/vocab.py` | `load_vocabularies(M)`: training GO terms with >= M proteins, per ontology; run directly to write `data/vocab/` |
+| `src/pfp/labels.py` | Multi-hot train/eval targets restricted to the vocabulary; unfiltered test labels |
+| `src/pfp/data.py` | Reads FASTA with `skbio.io.read()`, encodes `(B, 22, D)` + mask `(B, D)` (or token indices) |
+| `src/pfp/models.py` | `DummyGOModel`: `forward(x, mask)` returns random scores `(B, P)`; `MODELS` registry / `build_model()` |
+| `src/pfp/predict.py` | `run()` / CLI: FASTA -> models -> `ProteinID,GOterm,Score` |
+
+To plug in a real model, add an `nn.Module` with the same `forward(x, mask) -> (B, P)`
+interface to `models.MODELS` and select it with `--model`.

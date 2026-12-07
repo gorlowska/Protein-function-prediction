@@ -1,5 +1,7 @@
 # Local environment and Python cache
 .venv/
+# Claude Code local settings and worktrees
+.claude/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

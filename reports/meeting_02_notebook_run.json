@@ -1,5 +1,5 @@
 {
-  "notebook": "meeting_02_data_preparation.ipynb",
+  "notebook": "notebooks/meeting_02_data_preparation.ipynb",
   "language": "English",
   "seed": 42,
   "split_trials": 128,

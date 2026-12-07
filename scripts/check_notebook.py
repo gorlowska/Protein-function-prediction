@@ -9,7 +9,7 @@ from nbclient import NotebookClient
 from verify_dataset import verify
 
 ROOT = Path(__file__).resolve().parents[1]
-path = ROOT / 'meeting_02_data_preparation.ipynb'
+path = ROOT / 'notebooks/meeting_02_data_preparation.ipynb'
 before = verify()
 original_manifest = json.loads((ROOT / 'reports/dataset_manifest.json').read_text())
 notebook = nbformat.read(path, as_version=4)

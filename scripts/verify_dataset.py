@@ -79,7 +79,7 @@ def verify():
         sys.path.insert(0, str(ROOT))
         from src.go_propagation import verify_propagation
         propagation = verify_propagation(ROOT)
-    notebook = json.loads((ROOT / 'meeting_02_data_preparation.ipynb').read_text())
+    notebook = json.loads((ROOT / 'notebooks/meeting_02_data_preparation.ipynb').read_text())
     code_cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
     if any(c['execution_count'] is None for c in code_cells):
         raise ValueError('The shared notebook is missing executed cells')
