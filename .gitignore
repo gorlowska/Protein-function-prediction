@@ -1,5 +1,6 @@
 # Local environment and Python cache
 .venv/
+.venv-app/
 # Claude Code local settings and worktrees
 .claude/
 __pycache__/
@@ -17,7 +18,10 @@ __pycache__/
 # Local reports and temporary exports
 /reports/*.log
 /tmp/
-/output/
+/output/*
+# Test-set prediction files are shared: the dashboard reads them, and the external
+# methods (eggNOG, DeepGO-SE) need ~70 GB of databases to regenerate.
+!/output/*_test.csv
 *.part
 .env
 .env.*

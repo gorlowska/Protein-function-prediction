@@ -1,0 +1,6 @@
+# Dashboard only (no PyTorch): installed into .venv-app by run_app.bat / run_app.sh.
+streamlit>=1.40,<2
+plotly>=5.24,<7
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+cafaeval>=1.3,<2

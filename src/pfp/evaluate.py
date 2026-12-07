@@ -169,6 +169,32 @@ def plot_pr_curves(metrics, summary, path):
     return path
 
 
+def plot_f1_threshold(metrics, summary, path):
+    """F1 as a function of the score threshold tau per ontology, F-max marked.
+
+    Threshold-free methods (all scores 1, e.g. eggNOG-mapper) give a flat line.
+    """
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ontologies = list(dict.fromkeys(metrics.ontology))
+    fig, axes = plt.subplots(1, len(ontologies), figsize=(4.5 * len(ontologies), 4.2), squeeze=False)
+    for ax, ontology in zip(axes[0], ontologies):
+        for method, group in metrics[metrics.ontology == ontology].groupby("method", sort=False):
+            best = summary[(summary.method == method) & (summary.ontology == ontology)].iloc[0]
+            line, = ax.plot(group.tau, group.f, label=f"{method} (Fmax {best.Fmax:.3f})")
+            ax.scatter([best.Fmax_tau], [best.Fmax], color=line.get_color(), zorder=3)
+        ax.set(title=ontology, xlabel="Score threshold τ", ylabel="F1", xlim=(0, 1), ylim=(0, 1.02))
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8, loc="upper right")
+    fig.suptitle("F1 vs. score threshold (dots: F-max)")
+    fig.tight_layout()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
 def evaluate(predictions, split=config.EVAL_SPLIT, ontologies=tuple(config.ONTOLOGIES),
              work_dir=config.EVAL_WORK_DIR, report_dir=config.EVAL_REPORT_DIR,
              th_step=config.TH_STEP, ia_splits=config.IA_SPLITS, threads=4):
@@ -202,6 +228,7 @@ def evaluate(predictions, split=config.EVAL_SPLIT, ontologies=tuple(config.ONTOL
     metrics.to_csv(report_dir / "metrics_per_threshold.tsv", sep="\t", index=False, float_format="%.4f")
     summary.to_csv(report_dir / "summary.tsv", sep="\t", index=False, float_format="%.4f")
     plot_pr_curves(metrics, summary, report_dir / "pr_curves.png")
+    plot_f1_threshold(metrics, summary, report_dir / "f1_threshold.png")
     return summary
 
 
@@ -230,4 +257,5 @@ if __name__ == "__main__":
                       th_step=args.th_step, threads=args.threads)
     pd.set_option("display.width", 160)
     print(result.round(3).to_string(index=False))
-    print(f"\nSaved to {args.out}: summary.tsv, metrics_per_threshold.tsv, pr_curves.png, <ONT>/evaluation_*.tsv")
+    print(f"\nSaved to {args.out}: summary.tsv, metrics_per_threshold.tsv, pr_curves.png, "
+          "f1_threshold.png, <ONT>/evaluation_*.tsv")

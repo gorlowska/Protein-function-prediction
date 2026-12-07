@@ -1,0 +1,8 @@
+# Read by `streamlit run` started from the repository root (run_app.bat / run_app.sh).
+[server]
+address = "127.0.0.1"   # reachable from this computer only
+port = 8501
+headless = true         # no first-run e-mail prompt; the launch scripts open the browser
+
+[browser]
+gatherUsageStats = false
