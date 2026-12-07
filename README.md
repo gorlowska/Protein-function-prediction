@@ -103,8 +103,35 @@ proof of the absence of all similar cross-split pairs.
 
 Limitations: strong species imbalance, only 9 retained C. parapsilosis proteins,
 and GO terms in validation/test absent from training. Missing annotation is not
-proof of absence of function. GO hierarchy propagation and final evaluation
-policy belong to later project stages.
+proof of absence of function. The final evaluation policy belongs to a later
+project stage.
+
+## GO hierarchy propagation
+
+`labels.tsv` keeps the direct, evidence-filtered annotations. Annotation
+consistency is imposed in `data/processed/labels_propagated.tsv`: every protein
+is also annotated with all ancestors of its terms via `is_a` and `part_of`
+(`regulates` is not propagated), so e.g. every "protein binding" protein is also
+a "binding" protein. The three aspect roots (MF/BP/CC) are dropped as
+uninformative. Splits are unchanged, because propagation is per protein.
+
+```bash
+python scripts/propagate_go.py            # download OBO, propagate, rebuild data/vocab
+python scripts/propagate_go.py --min-train-proteins 10   # optional frequency cut-off
+```
+
+- Ontology: `go-basic.obo` with `data-version: releases/2026-07-26`, the same GO
+  version the GAF files were built on (from the GO archive release 2026-08-05),
+  stored in `data/raw/ontology/` with its metadata.
+- Obsolete or secondary IDs in UniProt labels are remapped with `replaced_by` /
+  `alt_id`; obsolete terms without a replacement are dropped (87 of 39,211 pairs, no
+  protein loses all labels). See `reports/go_term_remapping.tsv`.
+- 39,211 direct pairs become 271,644 propagated pairs (6.3 to 43.4 labels per protein).
+  The train vocabulary (`train_label_vocabulary_propagated.tsv`, with
+  `n_train_proteins` per term) has 7,265 terms: BP 4159, MF 2150, CC 956.
+  Vocabulary sizes for other cut-offs are in `reports/propagation_summary.json`.
+- `scripts/verify_dataset.py` checks that the propagated file is exactly the
+  upward closure of `labels.tsv` and that every label's parents are present.
 
 ## Team workflow
 
@@ -129,7 +156,7 @@ python src/pfp/predict.py --fasta data/processed/splits/test.fasta --out output/
 
 | File | Role |
 |---|---|
-| `src/pfp/vocab.py` | Splits the training GO vocabulary into BP (2505), MF (1607), CC (720) |
+| `src/pfp/vocab.py` | Splits the propagated training GO vocabulary into BP (4159), MF (2150), CC (956) |
 | `src/pfp/data.py` | Reads FASTA with `skbio.io.read()`, encodes `(B, 22, 1024)` + mask `(B, 1024)` |
 | `src/pfp/models.py` | `DummyGOModel`: `forward(x, mask)` returns random scores `(B, P)` |
 | `src/pfp/predict.py` | Runs the pipeline and writes `ProteinID,GOterm,Score` |

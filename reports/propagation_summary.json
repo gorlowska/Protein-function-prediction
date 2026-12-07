@@ -1,0 +1,70 @@
+{
+  "go_release": "releases/2026-07-26",
+  "relations_propagated": [
+    "is_a",
+    "part_of"
+  ],
+  "roots_removed": [
+    "GO:0003674",
+    "GO:0005575",
+    "GO:0008150"
+  ],
+  "input_label_pairs": 39211,
+  "direct_term_normalization": {
+    "unchanged": 39124,
+    "obsolete": 47,
+    "replaced_by": 40
+  },
+  "direct_pairs_by_split": {
+    "train": 31647,
+    "eval": 3791,
+    "test": 3773
+  },
+  "propagated_pairs_by_split": {
+    "train": 219048,
+    "eval": 26332,
+    "test": 26264
+  },
+  "propagated_pairs_total": 271644,
+  "mean_labels_per_protein_direct": 6.27,
+  "mean_labels_per_protein_propagated": 43.42,
+  "unique_terms_direct": 5241,
+  "unique_terms_propagated": 7715,
+  "min_train_proteins": 1,
+  "vocabulary_size_by_aspect": {
+    "F": 2150,
+    "P": 4159,
+    "C": 956
+  },
+  "vocabulary_size_by_min_train_proteins": {
+    "1": {
+      "F": 2150,
+      "P": 4159,
+      "C": 956
+    },
+    "5": {
+      "F": 589,
+      "P": 2124,
+      "C": 512
+    },
+    "10": {
+      "F": 357,
+      "P": 1422,
+      "C": 335
+    },
+    "20": {
+      "F": 203,
+      "P": 888,
+      "C": 226
+    },
+    "50": {
+      "F": 95,
+      "P": 438,
+      "C": 137
+    }
+  },
+  "unseen_in_train": {
+    "eval": 232,
+    "test": 238
+  }
+}
