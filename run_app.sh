@@ -3,7 +3,7 @@
 # First run creates .venv-app and installs app/requirements.txt (a few minutes); later runs start at once.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-URL="http://localhost:8501"
+URL="http://127.0.0.1:8501"
 
 if [[ ! -x .venv-app/bin/python ]]; then
   echo "Creating the app environment in .venv-app ..."

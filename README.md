@@ -13,6 +13,22 @@ VS Code, or GitHub to read the existing results; no dataset execution is needed.
 The repository also contains the raw download snapshot and prepared dataset,
 so teammates do not need to retrieve changing database releases themselves.
 
+### Dashboard: browse data, predictions and evaluation
+
+An interactive app (Streamlit) in the browser, at http://127.0.0.1:8501. It needs only
+Python 3.10+ (no WSL, no PyTorch) and reads the files already in the repository.
+
+- **Windows:** double-click `run_app.bat`
+- **Linux / macOS:** `bash run_app.sh`
+
+The first start installs the app's packages into `.venv-app` (1-2 minutes); later starts
+are immediate, and the browser opens by itself. Stop it by closing the window (Windows)
+or with Ctrl+C. Pages: **Data** (filters, split, labels, the M threshold, protein
+explorer), **Predictions** (one method and protein at a chosen threshold τ, compared with
+the true labels), **Evaluation** (F-max, S-min, precision-recall and F1-τ curves; the
+*Run evaluation* button re-runs CAFA-evaluator), **Training** (learning curves, once our
+own model is trained). After `git pull`, reload the page to see new results.
+
 ### Quick start: view outputs and use the prepared data
 
 Use Ubuntu / WSL2. Python **3.14.4** is the environment tested for this snapshot.

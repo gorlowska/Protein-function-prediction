@@ -25,7 +25,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo The app opens at http://localhost:8501  -  close this window to stop it.
-start "" cmd /c "timeout /t 5 >nul & start http://localhost:8501"
+echo The app opens at http://127.0.0.1:8501  -  close this window to stop it.
+start "" cmd /c "timeout /t 5 >nul & start http://127.0.0.1:8501"
 ".venv-app\Scripts\python.exe" -m streamlit run app\Home.py
 pause
