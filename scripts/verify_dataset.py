@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,14 +72,21 @@ def verify():
     vocabulary = rows(ROOT / 'data/processed/train_label_vocabulary.tsv')
     if {r['go_id'] for r in vocabulary} != training_terms:
         raise ValueError('Vocabulary does not match training labels')
-    notebook = json.loads((ROOT / 'meeting_02_data_preparation.ipynb').read_text())
+    propagation = None
+    if (ROOT / 'data/processed/labels_propagated.tsv').exists():
+        # Standard-library check: propagated labels are exactly the is_a/part_of
+        # closure of labels.tsv and the propagated vocabulary matches train.
+        sys.path.insert(0, str(ROOT))
+        from src.go_propagation import verify_propagation
+        propagation = verify_propagation(ROOT)
+    notebook = json.loads((ROOT / 'notebooks/meeting_02_data_preparation.ipynb').read_text())
     code_cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
     if any(c['execution_count'] is None for c in code_cells):
         raise ValueError('The shared notebook is missing executed cells')
     if any(o['output_type'] == 'error' for c in code_cells for o in c.get('outputs', [])):
         raise ValueError('The shared notebook contains an execution error')
     return {'status': 'passed', 'verified_files': len(manifest), 'proteins': len(table),
-            'label_pairs': len(labels), 'split_counts': dict(counts)}
+            'label_pairs': len(labels), 'split_counts': dict(counts), 'go_propagation': propagation}
 
 
 if __name__ == '__main__':
