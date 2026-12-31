@@ -1,3 +1,9 @@
+"""Models: one per ontology, each mapping (x, mask) -> scores (B, P).
+
+To add a real architecture, write an nn.Module with the same interface
+(constructor takes `n_terms`, forward takes `x` (B, N, D) and `mask` (B, D))
+and register it in MODELS; predict.py then selects it with --model <name>.
+"""
 import torch
 from torch import nn
 
@@ -15,13 +21,24 @@ class DummyGOModel(nn.Module):
         self.n_terms = n_terms
 
     def forward(self, x, mask):
-        B = x.shape[0]
-        return torch.rand(B, self.n_terms)
+        # Content and mask are ignored on purpose; a real model would use the
+        # mask to exclude padding (e.g. masked mean pooling over positions).
+        return torch.rand(x.shape[0], self.n_terms, device=x.device)
+
+
+MODELS = {"dummy": DummyGOModel}
+
+
+def build_model(name, n_terms, **kwargs):
+    """Create the model registered under `name` with `n_terms` outputs."""
+    if name not in MODELS:
+        raise ValueError(f"Unknown model {name!r}; available: {sorted(MODELS)}")
+    return MODELS[name](n_terms=n_terms, **kwargs)
 
 
 # Quick test when this file is run directly
 if __name__ == "__main__":
-    model = DummyGOModel(n_terms=2505)
+    model = build_model("dummy", n_terms=438)
     x = torch.zeros(32, 22, 1024)
     mask = torch.ones(32, 1024, dtype=torch.bool)
     scores = model(x, mask)

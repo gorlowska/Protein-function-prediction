@@ -1,0 +1,22 @@
+{
+  "source_url": "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+  "resolved_url": "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+  "go_release": "2026-08-05",
+  "gaf_go_version": "2026-07-26",
+  "obo_header": {
+    "format-version": "1.2",
+    "data-version": "releases/2026-07-26",
+    "subsetdef": "chebi_ph7_3 \"Rhea list of ChEBI terms representing the major species at pH 7.3.\"",
+    "synonymtypedef": "syngo_official_label \"label approved by the SynGO project\"",
+    "default-namespace": "gene_ontology",
+    "idspace": "dc http://purl.org/dc/elements/1.1/ ",
+    "ontology": "go",
+    "property_value": "dc:description \"The Gene Ontology (GO) provides a framework and set of concepts for describing the functions of gene products from all organisms.\" xsd:string"
+  },
+  "uncompressed_sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
+  "uncompressed_bytes": 32227785,
+  "downloaded_at_utc": "2026-12-07T12:43:33.343484+00:00",
+  "sha256": "6723f1cb15b6967331016295cdbfad42e09b0544bcfaf9c3637a04b3acef7404",
+  "bytes": 4473129,
+  "python": "3.13.5"
+}
